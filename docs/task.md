@@ -43,6 +43,6 @@ Status: [ ] todo · [~] in progress · [x] done
 
 ## Phase 5 — Ship
 - [ ] 5.1 Manual tests: noise, accents, mixed speech, interruption
-- [ ] 5.2 Docker one-command start verified on Windows
-- [ ] 5.3 Free hosting live link (HTTPS, needed for the mic)
-- [ ] 5.4 Final README
+- [x] 5.2 Docker one-command start verified (CI docker job + Amit's Windows laptop)
+- [~] 5.3 Free hosting live link: GitHub Pages workflow added; Amit enables Pages (Source: GitHub Actions)
+- [x] 5.4 Final README (judge script, architecture, failure table, dependencies, limits)

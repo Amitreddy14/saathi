@@ -55,3 +55,7 @@
 - Design revised (see design.md): dropped the cream/teal plan (too close to generic generated looks) for limewash + neel ink + marigold + leaf stamp; Ek Type fonts (Baloo 2 / Baloo Thambi 2, Mukta / Mukta Malar) replace Noto.
 - Interface: welcome with three-script greeting and sample slip; progress; Saathi line; "You said" marigold bubble; big state-coloured mic; Yes/No; typed answers; back/hear again/help/talk to a person; application slip with stamped rows, documents list, receipt stamp; handover and end cards; diagnostics panel.
 - Screenshots reviewed with Playwright + fake speech (desktop and 390px mobile, Hindi and Tamil). Fixed from review: ruled-paper lines cut wrapped values → row borders; income text too long → compact rupee range; char-per-line wrap in narrow slip → column widths + badge wraps; leftover "You said" on final screens hidden; spoken line hidden behind handover card.
+
+## 2026-11-29 — Phase 5 (shipping) started
+- Live link: GitHub Pages via `.github/workflows/pages.yml` (tests → build with BASE_PATH=/<repo>/ → deploy). HTTPS, free, redeploys on every push. Vite `base` comes from BASE_PATH (default "/" for Docker). Pages cannot send nginx's security headers; that is acceptable for a static demo with no backend.
+- README rewritten for judges: 2-minute spoken script, Tamil-in-Edge note, mermaid architecture, failure table, dependencies + what happens if they get costly, tests/CI, honest limits. The dependencies table doubles as pitch-deck section 3.
