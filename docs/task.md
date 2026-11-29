@@ -28,9 +28,11 @@ Status: [ ] todo · [~] in progress · [x] done
 - [x] 2.5 Scripted tests: Hindi, Tamil, Hinglish, failure paths
 
 ## Phase 3 — Voice adapters
-- [ ] 3.1 STT adapter (timeout, language, errors, confidence)
-- [ ] 3.2 TTS adapter (voice selection, fallback when no Tamil voice, barge-in)
-- [ ] 3.3 Conversation controller hook wiring adapters to the machine
+- [x] 3.1 STT adapter (timeout, language, errors, confidence)
+- [x] 3.2 TTS adapter (voice selection, fallback when no Tamil voice, barge-in)
+- [x] 3.3 Conversation controller hook wiring adapters to the machine
+
+- [ ] 3.4 Real-device check on Amit's laptop (Chrome + Edge): mic, Hindi voice, Tamil voice
 
 ## Phase 4 — Interface
 - [ ] 4.1 Layout, mic button states, captions, progress

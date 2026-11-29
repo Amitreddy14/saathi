@@ -45,7 +45,14 @@ Chrome returns Hindi in Devanagari and Tamil in Tamil script, and often digits f
 2. STT listens, 6 s silence limit.
 3. Interpreter normalises text → Event (`HEARD` with intents/values, `SILENCE`, `COMMAND`).
 4. Reducer returns `{ session, say[], listen }`.
-5. UI mirrors captions; back to 1. User speech interrupts TTS immediately.
+5. UI mirrors captions; back to 1. Tapping the mic while Saathi talks stops the voice and listens at once.
+
+## Voice layer (src/voice)
+- `ConversationController`: framework-free turn loop (speak → submit if asked → listen → step). Run ids cancel stale async work on any tap. React binds via `useSyncExternalStore`.
+- `WebSpeechRecognizer`: one listen per turn; 6 s silence timer; interim captions; confidence 0 → null; errors mapped (`not-allowed`, `no-microphone`, `network`, `unsupported`).
+- `WebTts`: waits for voices, picks the best voice per language (exact tag, then natural/online), splits text into sentences with a watchdog per sentence; if no voice exists for a language it shows the caption for a reading-time delay instead of speaking in a wrong voice.
+- Voice availability (Windows): Chrome has "Google हिन्दी" but no Tamil voice; Edge has online Tamil voices. The UI tells Tamil users to open Edge for spoken Tamil.
+- Fallbacks: mic blocked / no mic / unsupported / network → tap mode (Yes/No buttons + a typed-answer box); "Retry mic" returns to voice.
 
 ## State machine
 States: LANG, NEED, WHO, GENDER (only when the applicant is the speaker), AGE, STATE, WIDOW, LAND, INCOME, RESULT, NAME, VILLAGE, BANK4, SUMMARY, DONE, FALLBACK, END.

@@ -40,3 +40,11 @@
 - Language: first sentence in Devanagari with a need picks Hindi directly; a short utterance that is only a language name switches language mid-flow (ignored if it is a state name like "Tamil Nadu").
 - Bug caught by tests: "my father's name is Ramlal" became "S Ramlal" because the apostrophe split the word. Normaliser now drops apostrophes before tokenising.
 - 178 tests: 3 full conversations (Hindi father/old-age, Tamil widow/self, Hinglish in English mode) + confidence, corrections, silence, human, off-topic, no-match, full account number refused, submit outage, END, help/wait/back/language switch/taps, summary field fixes, branching.
+
+## 2026-11-29 — Phase 3 done (voice adapters)
+- Amit's Windows laptop: no Hindi or Tamil Windows voices; Tamil is listed in Chrome languages. Chrome's built-in "Google हिन्दी" covers Hindi TTS; Chrome has no Tamil voice, Edge's online voices include Tamil → recommend Edge for Tamil, captions otherwise.
+- Decision: barge-in is tap-to-interrupt (mic button), not voice barge-in. Listening while the laptop speaker plays would make Saathi hear itself; tap is reliable for the demo. (Report said "stop speaking the moment the user talks" — revised.)
+- Decision: tap mode adds a typed-answer box, so the full flow still works without a microphone (judges' machines, blocked mic). Typed answers count as confidence 1.
+- The language menu is always heard with the hi-IN recognizer ("हिंदी/तमिल/इंग्लिश" transcribe well); later turns use the chosen language.
+- Controller tests use fake speech/TTS: full voice-only Hindi run, menu spoken in three languages, missing Tamil voice notice, silence, permission denied → tap + typing, network → tap → retry, pause/resume, submit throwing → handover. 190 tests total.
+- Workspace note: a just-edited file may need a second copy into the project folder before the new version shows up.
