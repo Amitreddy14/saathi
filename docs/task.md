@@ -1,0 +1,44 @@
+# task.md — build tasks, one at a time
+
+Status: [ ] todo · [~] in progress · [x] done
+
+## Phase 0 — Scaffold
+- [x] 0.1 Six docs (PRD, Architecture, rules, design, task, memory)
+- [x] 0.2 Vite + React + TS project, strict tsconfig, Vitest
+- [x] 0.3 Dockerfile, nginx.conf, docker-compose.yml (port 3000), .dockerignore, .env.example, .gitignore
+- [x] 0.4 README with run instructions
+- [x] 0.5 `npm run build` and `npm test` pass
+- [x] 0.6 GitHub Actions CI (verify + docker smoke test), Dependabot, .gitattributes
+- [ ] 0.7 First push; CI green on GitHub (Amit runs git)
+
+## Phase 1 — Pure logic
+- [ ] 1.1 Data: schemes, states list, lexicon (native + romanised + English)
+- [ ] 1.2 numbers.ts: digits, Hindi/Tamil/English number words, digit-by-digit
+- [ ] 1.3 interpret.ts: yes/no, commands, intents, relation, income band, state
+- [ ] 1.4 validators.ts: age, state, bank4, name, village
+- [ ] 1.5 prompts.ts: full prompt library in hi/ta/en
+- [ ] 1.6 mockApi.ts: match + submit
+- [ ] 1.7 Unit tests
+
+## Phase 2 — State machine
+- [ ] 2.1 Types and session model
+- [ ] 2.2 States LANG → INCOME with read-back
+- [ ] 2.3 RESULT, form states, SUMMARY, DONE
+- [ ] 2.4 Global commands, retries, confidence policy, FALLBACK
+- [ ] 2.5 Scripted tests: Hindi, Tamil, Hinglish, failure paths
+
+## Phase 3 — Voice adapters
+- [ ] 3.1 STT adapter (timeout, language, errors, confidence)
+- [ ] 3.2 TTS adapter (voice selection, fallback when no Tamil voice, barge-in)
+- [ ] 3.3 Conversation controller hook wiring adapters to the machine
+
+## Phase 4 — Interface
+- [ ] 4.1 Layout, mic button states, captions, progress
+- [ ] 4.2 Tap controls, fallback screen, unsupported-browser mode
+- [ ] 4.3 Debug panel (long-press title)
+
+## Phase 5 — Ship
+- [ ] 5.1 Manual tests: noise, accents, mixed speech, interruption
+- [ ] 5.2 Docker one-command start verified on Windows
+- [ ] 5.3 Free hosting live link (HTTPS, needed for the mic)
+- [ ] 5.4 Final README

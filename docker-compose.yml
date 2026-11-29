@@ -1,0 +1,8 @@
+services:
+  saathi:
+    build: .
+    image: saathi:latest
+    container_name: saathi
+    ports:
+      - "3000:3000"
+    restart: unless-stopped

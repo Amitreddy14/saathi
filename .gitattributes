@@ -1,0 +1,5 @@
+# Keep LF endings in the repo so Linux Docker builds work from Windows checkouts
+* text=auto eol=lf
+*.svg text eol=lf
+*.png binary
+*.woff2 binary
