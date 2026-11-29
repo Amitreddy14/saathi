@@ -48,7 +48,7 @@ Chrome returns Hindi in Devanagari and Tamil in Tamil script, and often digits f
 5. UI mirrors captions; back to 1. User speech interrupts TTS immediately.
 
 ## State machine
-States: LANG, NEED, WHO, AGE, STATE, WIDOW, LAND, INCOME, RESULT, NAME, VILLAGE, BANK4, SUMMARY, DONE, FALLBACK, END.
+States: LANG, NEED, WHO, GENDER (only when the applicant is the speaker), AGE, STATE, WIDOW, LAND, INCOME, RESULT, NAME, VILLAGE, BANK4, SUMMARY, DONE, FALLBACK, END.
 A value is first held as `pending` and only stored after a yes. Retries are counted per field.
 
 ## Failure policy

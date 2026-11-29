@@ -9,16 +9,16 @@ Status: [ ] todo · [~] in progress · [x] done
 - [x] 0.4 README with run instructions
 - [x] 0.5 `npm run build` and `npm test` pass
 - [x] 0.6 GitHub Actions CI (verify + docker smoke test), Dependabot, .gitattributes
-- [ ] 0.7 First push; CI green on GitHub (Amit runs git)
+- [x] 0.7 First push; CI green on GitHub (Amit runs git)
 
 ## Phase 1 — Pure logic
-- [ ] 1.1 Data: schemes, states list, lexicon (native + romanised + English)
-- [ ] 1.2 numbers.ts: digits, Hindi/Tamil/English number words, digit-by-digit
-- [ ] 1.3 interpret.ts: yes/no, commands, intents, relation, income band, state
-- [ ] 1.4 validators.ts: age, state, bank4, name, village
-- [ ] 1.5 prompts.ts: full prompt library in hi/ta/en
-- [ ] 1.6 mockApi.ts: match + submit
-- [ ] 1.7 Unit tests
+- [x] 1.1 Data: schemes, states list, lexicon (native + romanised + English)
+- [x] 1.2 numbers.ts: digits, Hindi/Tamil/English number words, digit-by-digit
+- [x] 1.3 interpret.ts: yes/no, commands, intents, relation, income band, state
+- [x] 1.4 validators.ts: age, state, bank4, name, village
+- [x] 1.5 prompts.ts: full prompt library in hi/ta/en
+- [x] 1.6 mockApi.ts: match + submit
+- [x] 1.7 Unit tests
 
 ## Phase 2 — State machine
 - [ ] 2.1 Types and session model
