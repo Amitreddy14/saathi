@@ -31,3 +31,12 @@
 - Design refinement: yes/no answers (widow, land) are echoed back ("Okay: no land") rather than re-confirmed with a second yes/no; the user can say "back" to change them. Every other value is confirmed.
 - New state GENDER asked only when the applicant is the speaker (needed for the widow scheme).
 - Large files are written in the AI workspace and copied into the project (a shell command has a size limit).
+
+## 2026-11-29 — Phase 2 done (state machine)
+- `machine.ts`: pure `step(session, event)`; 20 states incl. IDLE, SUMMARY_FIX, SUBMITTING, END. Session is deep-cloned per step, so callers never see mutation.
+- Confidence: <0.4 not heard; 0.4–0.6 offered as a guess and yes/no not accepted; missing confidence treated as 0.7 (always confirm).
+- Limits: 3 tries per question, 3 consecutive misses, 3 off-topic in NEED, 3 summary fixes → FALLBACK with all data kept and a reason code.
+- Confirmation UX: "no + new value" replaces the pending value; a different value without yes/no also replaces it; the same value repeated counts as agreement.
+- Language: first sentence in Devanagari with a need picks Hindi directly; a short utterance that is only a language name switches language mid-flow (ignored if it is a state name like "Tamil Nadu").
+- Bug caught by tests: "my father's name is Ramlal" became "S Ramlal" because the apostrophe split the word. Normaliser now drops apostrophes before tokenising.
+- 178 tests: 3 full conversations (Hindi father/old-age, Tamil widow/self, Hinglish in English mode) + confidence, corrections, silence, human, off-topic, no-match, full account number refused, submit outage, END, help/wait/back/language switch/taps, summary field fixes, branching.

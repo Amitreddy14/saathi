@@ -21,11 +21,11 @@ Status: [ ] todo · [~] in progress · [x] done
 - [x] 1.7 Unit tests
 
 ## Phase 2 — State machine
-- [ ] 2.1 Types and session model
-- [ ] 2.2 States LANG → INCOME with read-back
-- [ ] 2.3 RESULT, form states, SUMMARY, DONE
-- [ ] 2.4 Global commands, retries, confidence policy, FALLBACK
-- [ ] 2.5 Scripted tests: Hindi, Tamil, Hinglish, failure paths
+- [x] 2.1 Types and session model
+- [x] 2.2 States LANG → INCOME with read-back
+- [x] 2.3 RESULT, form states, SUMMARY, DONE
+- [x] 2.4 Global commands, retries, confidence policy, FALLBACK
+- [x] 2.5 Scripted tests: Hindi, Tamil, Hinglish, failure paths
 
 ## Phase 3 — Voice adapters
 - [ ] 3.1 STT adapter (timeout, language, errors, confidence)

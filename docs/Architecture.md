@@ -54,15 +54,26 @@ A value is first held as `pending` and only stored after a yes. Retries are coun
 ## Failure policy
 | Case | Rule |
 |---|---|
-| Silence | 6 s → "please say again"; 2 misses → offer call back → FALLBACK |
+| Silence / noise | 6 s → "please say again"; 3 misses in a row → FALLBACK (`no_voice`) |
 | Confidence < 0.4 | treated as not heard |
-| 0.4–0.8 | candidate; confirm with yes/no |
+| 0.4–0.6 | offered as a guess ("I think you said…"); a yes/no below 0.6 is never accepted |
+| 0.6–0.8 | candidate; confirm with yes/no |
 | ≥ 0.8 | still read back (read-back is mandatory) |
 | No usable confidence from browser | treat as 0.6–0.8 |
-| Corrections | max 3 per field → FALLBACK with data kept |
+| Corrections | max 3 per field → FALLBACK (`too_many_tries`) with data kept |
+| Summary fixes | user names the wrong field ("naam galat hai") → jump there → back to summary; max 3 |
+| Full account number spoken | refused, nothing stored, ask for last 4 only |
 | Off-topic | "I can only help with pensions", repeat; 3 in a row → FALLBACK |
 | Mixed language | accept all three languages' words; reply in locked language |
 | Mic blocked / unsupported | tap-only yes/no mode, trilingual message |
+
+## State machine contract
+`step(session, event) → { session, say: Utterance[], listen: boolean, effect }`
+- Events: `START`, `HEARD{text, confidence}`, `SILENCE`, `TAP{yes|no|human|help|back|repeat|resume}`, `TAP_LANG`, `SUBMIT_RESULT`.
+- Effect: `SUBMIT{record}`; the controller calls the mock API and feeds back `SUBMIT_RESULT`.
+- Handoff reasons: `user_asked`, `too_many_tries`, `no_voice`, `off_topic`, `no_match`, `submit_failed`.
+- Repeating the same value at a confirmation counts as yes; saying a different value replaces the pending one.
+- A first sentence like "Mere pitaji ko pension chahiye" sets the need and jumps straight to confirming "for your father".
 
 ## Mock API
 - `matchSchemes(applicant)` → schemes whose mock rules pass, best first.

@@ -31,6 +31,7 @@ export function normalizeText(input: string): string {
     prev = s;
     s = s.replace(/(\d),(\d)/, '$1$2');
   }
+  s = s.replace(/['’`]/g, ''); // father's → fathers
   s = s.replace(/[^\p{L}\p{M}\p{N}.\s]/gu, ' ');
   s = s.replace(/(?<!\d)\.|\.(?!\d)/g, ' ');
   return s.replace(/\s+/g, ' ').trim();
