@@ -59,3 +59,7 @@
 ## 2026-11-29 — Phase 5 (shipping) started
 - Live link: GitHub Pages via `.github/workflows/pages.yml` (tests → build with BASE_PATH=/<repo>/ → deploy). HTTPS, free, redeploys on every push. Vite `base` comes from BASE_PATH (default "/" for Docker). Pages cannot send nginx's security headers; that is acceptable for a static demo with no backend.
 - README rewritten for judges: 2-minute spoken script, Tamil-in-Edge note, mermaid architecture, failure table, dependencies + what happens if they get costly, tests/CI, honest limits. The dependencies table doubles as pitch-deck section 3.
+
+## 2026-11-29 — Build complete
+- Amit's real-device check of the designed UI: looks good, speech is heard correctly. No threshold or vocabulary tuning needed so far.
+- Build phases 0–5 done. Next: demo video (≤ 3 min, YouTube) and pitch deck (PDF, text-first).

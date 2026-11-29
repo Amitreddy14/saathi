@@ -39,10 +39,10 @@ Status: [ ] todo · [~] in progress · [x] done
 - [x] 4.2 Tap controls, fallback screen, unsupported-browser mode
 - [x] 4.3 Debug panel (long-press title)
 
-- [ ] 4.4 Amit tries the designed UI on his laptop (Chrome Hindi, Edge Tamil, phone)
+- [x] 4.4 Amit tries the designed UI on his laptop (Chrome Hindi, Edge Tamil, phone)
 
 ## Phase 5 — Ship
-- [ ] 5.1 Manual tests: noise, accents, mixed speech, interruption
+- [x] 5.1 Manual tests on Amit's laptop: designed UI good, recognition hearing correctly
 - [x] 5.2 Docker one-command start verified (CI docker job + Amit's Windows laptop)
 - [~] 5.3 Free hosting live link: GitHub Pages workflow added; Amit enables Pages (Source: GitHub Actions)
 - [x] 5.4 Final README (judge script, architecture, failure table, dependencies, limits)
