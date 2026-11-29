@@ -2,7 +2,7 @@
 
 ## Do
 - Keep `src/flow/machine.ts` pure: no browser APIs, no timers, no randomness except through injected functions. It must run in Node tests.
-- Put every spoken/displayed string in `src/flow/prompts.ts`, keyed by prompt id and language. No user-facing string literals in components.
+- Spoken lines live in `src/flow/prompts.ts`; on-screen interface text lives in `src/ui/strings.ts`. Both keyed by language. No user-facing string literals in components (diagnostics panel excepted).
 - Read back and confirm every value the user gives, including numbers that look certain.
 - Keep one question per turn, under 20 spoken words.
 - Keep browser APIs behind `src/voice/*` adapters.

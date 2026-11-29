@@ -56,4 +56,4 @@ Speech recognition uses the browser's Web Speech API, available in Chrome and Ed
 
 ## Status
 
-Phases 0–2 complete: scaffold, multilingual understanding, and the conversation state machine (178 tests, including full Hindi, Tamil and Hinglish conversations and every failure path). Voice and interface in progress.
+Phases 0–4 complete: multilingual understanding, conversation state machine, browser voice layer and the designed interface (191 tests). Final hardening and hosting in progress.

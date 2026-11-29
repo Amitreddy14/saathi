@@ -13,9 +13,10 @@
     "typecheck": "tsc -b --noEmit"
   },
   "dependencies": {
-    "@fontsource/noto-sans": "^5.3.0",
-    "@fontsource/noto-sans-devanagari": "^5.3.0",
-    "@fontsource/noto-sans-tamil": "^5.3.0",
+    "@fontsource/baloo-2": "^5.3.0",
+    "@fontsource/baloo-thambi-2": "^5.3.0",
+    "@fontsource/mukta": "^5.3.0",
+    "@fontsource/mukta-malar": "^5.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

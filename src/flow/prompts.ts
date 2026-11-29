@@ -328,6 +328,11 @@ const INCOME_SHOW: Record<IncomeBand, string> = {
 };
 const PER_YEAR: Localized = { hi: 'सालाना', ta: 'ஆண்டுக்கு', en: 'a year' };
 
+/** Compact rupee range for the application slip, e.g. "< ₹50,000". */
+export function incomeRangeShow(band: IncomeBand): string {
+  return INCOME_SHOW[band];
+}
+
 export function phraseIncome(band: IncomeBand, lang: Lang): Spoken {
   return { speak: `${INCOME[band][lang]}, ${PER_YEAR[lang]}`, show: `${INCOME_SHOW[band]} / ${PER_YEAR[lang]}` };
 }

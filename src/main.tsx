@@ -1,12 +1,16 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource/noto-sans/400.css';
-import '@fontsource/noto-sans/600.css';
-import '@fontsource/noto-sans/700.css';
-import '@fontsource/noto-sans-devanagari/400.css';
-import '@fontsource/noto-sans-devanagari/600.css';
-import '@fontsource/noto-sans-tamil/400.css';
-import '@fontsource/noto-sans-tamil/600.css';
+// Ek Type's families: matching Devanagari, Tamil and Latin cuts, self-hosted.
+import '@fontsource/baloo-2/500.css';
+import '@fontsource/baloo-2/600.css';
+import '@fontsource/baloo-2/700.css';
+import '@fontsource/baloo-thambi-2/500.css';
+import '@fontsource/baloo-thambi-2/600.css';
+import '@fontsource/baloo-thambi-2/700.css';
+import '@fontsource/mukta/400.css';
+import '@fontsource/mukta/600.css';
+import '@fontsource/mukta-malar/400.css';
+import '@fontsource/mukta-malar/600.css';
 import './styles.css';
 import { App } from './App';
 

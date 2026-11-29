@@ -55,6 +55,21 @@ export class ConversationController {
       notice: deps.speech.supported ? null : 'unsupported',
       voices: { hi: false, ta: false, en: false },
     };
+    deps.tts.onVoicesChanged(() => this.refreshVoices());
+  }
+
+  /** Voices can arrive late (Edge), so availability is re-read, never cached once. */
+  private refreshVoices(): void {
+    const voices = Object.fromEntries(LANGS.map((l) => [l, this.deps.tts.hasVoice(l)])) as Record<Lang, boolean>;
+    const same = LANGS.every((l) => voices[l] === this.snap.voices[l]);
+    if (same) return;
+    const line = this.snap.saathi;
+    const clearNotice = this.snap.notice === 'no-voice-for-language' && line !== null && voices[line.lang];
+    this.set(clearNotice ? { voices, notice: null } : { voices });
+  }
+
+  voiceNames(): Record<Lang, string | null> {
+    return Object.fromEntries(LANGS.map((l) => [l, this.deps.tts.voiceName(l)])) as Record<Lang, string | null>;
   }
 
   /* ---------------- store API (for useSyncExternalStore) */
@@ -76,8 +91,8 @@ export class ConversationController {
   /** Must be called from a click: browsers only allow speech after a user gesture. */
   async start(): Promise<void> {
     await this.deps.tts.ready();
-    const voices = Object.fromEntries(LANGS.map((l) => [l, this.deps.tts.hasVoice(l)])) as Record<Lang, boolean>;
-    this.set({ voices, heard: null });
+    this.refreshVoices();
+    this.set({ heard: null });
     await this.dispatch({ type: 'START' });
   }
 
@@ -136,6 +151,7 @@ export class ConversationController {
     this.set({ session: result.session });
     this.pendingListen = result.listen;
 
+    this.refreshVoices();
     const missingVoice = result.say.some((u) => !this.snap.voices[u.lang]);
     if (missingVoice && this.snap.notice === null) this.set({ notice: 'no-voice-for-language' });
     else if (!missingVoice && this.snap.notice === 'no-voice-for-language') this.set({ notice: null });

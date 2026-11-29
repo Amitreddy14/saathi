@@ -48,3 +48,10 @@
 - The language menu is always heard with the hi-IN recognizer ("हिंदी/तमिल/इंग्लिश" transcribe well); later turns use the chosen language.
 - Controller tests use fake speech/TTS: full voice-only Hindi run, menu spoken in three languages, missing Tamil voice notice, silence, permission denied → tap + typing, network → tap → retry, pause/resume, submit throwing → handover. 190 tests total.
 - Workspace note: a just-edited file may need a second copy into the project folder before the new version shows up.
+
+## 2026-11-29 — Phase 4 done (interface) + voice-loading fix
+- Real-device result (Amit): Hindi heard and spoken in Chrome; Tamil heard and spoken in Edge. Debug line showed "voices: all false" in Edge although Tamil spoke.
+- Bug: voice availability was read once at Start, before Edge finished loading its online voices. Fix: TtsProvider.onVoicesChanged + controller re-reads availability on every turn and on voiceschanged; ready() waits up to 3 s; notice clears when the voice arrives. Test added (191).
+- Design revised (see design.md): dropped the cream/teal plan (too close to generic generated looks) for limewash + neel ink + marigold + leaf stamp; Ek Type fonts (Baloo 2 / Baloo Thambi 2, Mukta / Mukta Malar) replace Noto.
+- Interface: welcome with three-script greeting and sample slip; progress; Saathi line; "You said" marigold bubble; big state-coloured mic; Yes/No; typed answers; back/hear again/help/talk to a person; application slip with stamped rows, documents list, receipt stamp; handover and end cards; diagnostics panel.
+- Screenshots reviewed with Playwright + fake speech (desktop and 390px mobile, Hindi and Tamil). Fixed from review: ruled-paper lines cut wrapped values → row borders; income text too long → compact rupee range; char-per-line wrap in narrow slip → column widths + badge wraps; leftover "You said" on final screens hidden; spoken line hidden behind handover card.

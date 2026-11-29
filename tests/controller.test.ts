@@ -25,10 +25,23 @@ class FakeSpeech implements SpeechProvider {
 class FakeTts implements TtsProvider {
   supported = true;
   spoken: Utterance[] = [];
-  constructor(private readonly voices: Record<Lang, boolean> = { hi: true, ta: false, en: true }) {}
+  private listeners = new Set<() => void>();
+  constructor(public voices: Record<Lang, boolean> = { hi: true, ta: false, en: true }) {}
   async ready(): Promise<void> {}
   hasVoice(lang: Lang): boolean {
     return this.voices[lang];
+  }
+  voiceName(lang: Lang): string | null {
+    return this.voices[lang] ? `Fake ${lang}` : null;
+  }
+  onVoicesChanged(cb: () => void): () => void {
+    this.listeners.add(cb);
+    return () => this.listeners.delete(cb);
+  }
+  /** Simulate Edge loading its online voices late. */
+  loadLate(voices: Record<Lang, boolean>): void {
+    this.voices = voices;
+    this.listeners.forEach((cb) => cb());
   }
   async speak(u: Utterance): Promise<void> {
     this.spoken.push(u);
@@ -84,6 +97,17 @@ describe('ConversationController', () => {
     expect(snap.notice).toBe('no-voice-for-language');
     expect(snap.session.lang).toBe('ta');
     expect(snap.session.state).toBe('NEED');
+  });
+
+  it('voices that load late (Edge) update the snapshot and clear the notice', async () => {
+    const { controller, tts } = make([heard('तमिल')], { hi: false, ta: false, en: false });
+    await controller.start();
+    expect(controller.getSnapshot().notice).toBe('no-voice-for-language');
+    tts.loadLate({ hi: true, ta: true, en: true });
+    const snap = controller.getSnapshot();
+    expect(snap.voices).toEqual({ hi: true, ta: true, en: true });
+    expect(snap.notice).toBeNull();
+    expect(controller.voiceNames().ta).toBe('Fake ta');
   });
 
   it('turns silence into the machine SILENCE event', async () => {

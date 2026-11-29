@@ -1,56 +1,42 @@
 # design.md — visual identity
 
-## Principle
-The screen is a mirror of the conversation, not a form. A person who cannot read must still know three things at a glance: **is Saathi talking, is it listening, did it hear me.** Colour and motion carry those three states; text is secondary.
+## Idea: the form that fills itself
+Saathi's users have stood in queues holding paper forms and waited for an officer's stamp. The one memorable element is that **paper application slip**: every answer the user confirms is written onto it with a green rubber-stamp tick, the value being checked shows in marigold, and at the end the receipt number is stamped across it. Everything else stays quiet.
 
-## Colours
-| Token | Hex | Use |
+The screen mirrors the conversation; text is secondary. A person who cannot read must still see at a glance **who is talking** (indigo = Saathi, marigold = you) and **what has been agreed** (stamped rows).
+
+## Colour (from village life, not app defaults)
+| Token | Hex | Meaning |
 |---|---|---|
-| `--bg` | #FBF7F0 | warm paper background |
-| `--surface` | #FFFFFF | caption cards |
-| `--ink` | #1C2430 | main text |
-| `--ink-soft` | #5B6573 | secondary text |
-| `--primary` | #0F6E64 | Saathi speaking, buttons, brand (deep teal: calm, trustworthy) |
-| `--primary-soft` | #DCEFEC | Saathi caption background |
-| `--listen` | #D9822B | listening state (marigold), mic ring |
-| `--listen-soft` | #FBEBDA | user caption background |
-| `--ok` | #2F7D32 | confirmed, done |
-| `--danger` | #B42318 | errors, fallback banner |
-| `--line` | #E6DFD3 | borders |
+| `--limewash` | #EEF2F7 | background: whitewashed walls tinted with neel |
+| `--ink` | #1A2350 | text, neel ink |
+| `--indigo` | #2E3E9E | Saathi's voice, primary buttons, progress now |
+| `--marigold` | #E8930C | the user's voice, listening state, "checking" |
+| `--leaf` | #2F7A4A | confirmed stamp, Yes button, progress done |
+| `--sindoor` | #B8322A | human handover, "talk to a person" |
+| `--paper` | #FFFFFF | the application slip |
 
-Contrast: all text on its background meets WCAG AA (4.5:1).
+Deliberately avoided: cream + terracotta, dark mode with one neon accent, a stack of identical rounded cards. The slip is the only card.
 
 ## Type
-- Font stack: "Noto Sans", "Noto Sans Devanagari", "Noto Sans Tamil", system-ui, sans-serif (self-hosted).
-- Saathi caption: 22px / 1.4, weight 600.
-- User caption: 20px / 1.4, weight 500.
-- Secondary/romanised line: 15px, `--ink-soft`.
-- Buttons: 20px, weight 700.
+Two Indian-designed families from Ek Type, each with matching Devanagari, Tamil and Latin cuts, self-hosted:
+- **Baloo 2 / Baloo Thambi 2**: Saathi's spoken line, wordmark, big buttons. Rounded and warm, legible for low-literacy readers.
+- **Mukta / Mukta Malar**: body, form labels and values.
+Scale: greeting 92/48px, Saathi line 38→26px, heard text 21px, slip values 19px, body 17px, labels 15px. Sentence case everywhere, no all-caps labels.
 
-## Layout (mobile-first, 360–480px wide; centred column on desktop, max 520px)
-1. Top bar: "Saathi" wordmark + language chip + help button.
-2. Progress dots: 5 stages (Setup, Eligibility, Match, Form, Confirm).
-3. Conversation area: Saathi's last line (teal card), what was heard (marigold card), confirmed fields as chips.
-4. Mic button: circle at least 40% of viewport height on phones (min 180px), centred, bottom third.
-5. Tap row under the mic: big Yes / No buttons (always present as a backup).
+## Layout
+- Mobile first: header (wordmark, language switch) → 5-stage progress (a real sequence) → Saathi's line → what you said → big mic → Yes/No → type instead → secondary links → slip.
+- Desktop ≥ 960px: conversation left, slip right (sticky).
+- Welcome: three-script greeting ("बोलिए। பேசுங்கள். Just speak.") with a sample slip on desktop that shows the idea before anyone speaks.
 
-## States of the mic button
-| State | Look |
-|---|---|
-| idle | teal circle, mic icon, label "Tap and speak" |
-| speaking (Saathi) | teal with slow pulse rings, speaker icon |
-| listening | marigold with live ring, mic icon |
-| thinking | teal with spinning arc |
-| disabled | grey, tap-only mode |
-
-## Components
-Caption card (radius 16, padding 16, soft shadow none, 1px `--line` border), field chip (radius 999, ok-green tick), primary button (radius 14, min height 56), fallback screen (full-page, large CSC call card).
-
-## Spacing
-8px grid: 8, 16, 24, 32, 48.
+## Mic button states
+idle indigo · speaking indigo with slow breathing ring · listening marigold with expanding ring · thinking grey · paused pale · tap mode white with indigo outline (press = retry microphone).
 
 ## Motion
-Only to show state: pulse for speaking, ring for listening. Respect `prefers-reduced-motion` (no pulse, colour change only).
+Only two moments: the listening ring (state) and the stamp landing when a field is confirmed (response to the user's yes). `prefers-reduced-motion` removes both.
 
 ## Accessibility
-Every button has an aria-label in the session language; `aria-live="polite"` on captions; focus ring 3px `--listen`.
+Every control is a real button with a label in the session language; captions are `aria-live`; focus ring 3px marigold; all text meets WCAG AA on its background; Yes/No and a typed-answer box always exist as alternatives to voice.
+
+## Diagnostics
+Long-press the wordmark (or Alt+D, or `?debug`) to see state, confidence, retries and the voice chosen per language.

@@ -32,12 +32,14 @@ Status: [ ] todo · [~] in progress · [x] done
 - [x] 3.2 TTS adapter (voice selection, fallback when no Tamil voice, barge-in)
 - [x] 3.3 Conversation controller hook wiring adapters to the machine
 
-- [ ] 3.4 Real-device check on Amit's laptop (Chrome + Edge): mic, Hindi voice, Tamil voice
+- [x] 3.4 Real-device check on Amit's laptop (Chrome + Edge): mic, Hindi voice, Tamil voice
 
 ## Phase 4 — Interface
-- [ ] 4.1 Layout, mic button states, captions, progress
-- [ ] 4.2 Tap controls, fallback screen, unsupported-browser mode
-- [ ] 4.3 Debug panel (long-press title)
+- [x] 4.1 Layout, mic button states, captions, progress
+- [x] 4.2 Tap controls, fallback screen, unsupported-browser mode
+- [x] 4.3 Debug panel (long-press title)
+
+- [ ] 4.4 Amit tries the designed UI on his laptop (Chrome Hindi, Edge Tamil, phone)
 
 ## Phase 5 — Ship
 - [ ] 5.1 Manual tests: noise, accents, mixed speech, interruption

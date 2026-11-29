@@ -34,6 +34,10 @@ export interface TtsProvider {
   /** Resolves when voices are loaded (or after a short timeout). */
   ready(): Promise<void>;
   hasVoice(lang: Lang): boolean;
+  /** Name of the voice that would be used, for the debug panel. */
+  voiceName(lang: Lang): string | null;
+  /** Called when the browser finishes loading voices (Edge loads them late). Returns unsubscribe. */
+  onVoicesChanged(cb: () => void): () => void;
   /** Resolves when the line has been spoken, or cancelled. Never rejects. */
   speak(u: Utterance): Promise<void>;
   cancel(): void;

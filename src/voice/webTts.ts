@@ -74,6 +74,7 @@ export class WebTts implements TtsProvider {
   private voices: SpeechSynthesisVoice[] = [];
   private generation = 0;
   private wake: (() => void) | null = null;
+  private changeListeners = new Set<() => void>();
 
   constructor() {
     this.supported = typeof window !== 'undefined' && 'speechSynthesis' in window;
@@ -84,12 +85,21 @@ export class WebTts implements TtsProvider {
   }
 
   private loadVoices(): void {
-    this.voices = window.speechSynthesis.getVoices();
+    const next = window.speechSynthesis.getVoices();
+    const changed = next.length !== this.voices.length;
+    this.voices = next;
+    if (changed) this.changeListeners.forEach((cb) => cb());
   }
 
+  onVoicesChanged(cb: () => void): () => void {
+    this.changeListeners.add(cb);
+    return () => this.changeListeners.delete(cb);
+  }
+
+  /** Wait up to 3 s for voices: Edge's online voices arrive a few seconds after load. */
   async ready(): Promise<void> {
     if (!this.supported) return;
-    for (let i = 0; i < 15 && this.voices.length === 0; i++) {
+    for (let i = 0; i < 30 && this.voices.length === 0; i++) {
       await wait(100);
       this.loadVoices();
     }
@@ -97,6 +107,10 @@ export class WebTts implements TtsProvider {
 
   hasVoice(lang: Lang): boolean {
     return this.supported && pickVoice(this.voices, lang) !== null;
+  }
+
+  voiceName(lang: Lang): string | null {
+    return this.supported ? (pickVoice(this.voices, lang)?.name ?? null) : null;
   }
 
   cancel(): void {
